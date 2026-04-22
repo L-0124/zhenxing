@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>VR沉浸式体验 - 数字赋能乡村振兴</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: "Microsoft YaHei", "微软雅黑", "PingFang SC", sans-serif;
+    background: #ffffff;
+    color: #333;
+    line-height: 1.6;
+  }
+
+  /* ===== 顶部导航 ===== */
+  .top-nav {
+    background: linear-gradient(90deg, #2e7d32, #4caf50);
+    color: #fff;
+    padding: 16px 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+  }
+  .top-nav-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .top-nav h2 {
+    font-size: 22px;
+    font-weight: bold;
+    letter-spacing: 2px;
+  }
+  .back-btn {
+    background: rgba(255,255,255,0.2);
+    color: #fff;
+    padding: 8px 20px;
+    border-radius: 4px;
+    text-decoration: none;
+    font-size: 14px;
+    transition: background 0.3s;
+  }
+  .back-btn:hover {
+    background: rgba(255,255,255,0.35);
+  }
+
+  /* ===== 通用区块样式 ===== */
+  .section-block {
+    max-width: 1200px;
+    margin: 30px auto;
+    padding: 0 20px;
+  }
+  .section-header {
+    display: flex;
+    align-items: center;
+    border-bottom: 2px solid #e8f5e9;
+    padding-bottom: 12px;
+    margin-bottom: 24px;
+  }
+  .section-header h3 {
+    font-size: 26px;
+    color: #2e7d32;
+    font-weight: bold;
+    padding: 0 16px 12px;
+    margin-bottom: -14px;
+    border-bottom: 4px solid #2e7d32;
+  }
+  .section-header .en {
+    margin-left: 14px;
+    font-size: 13px;
+    color: #999;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  /* ===== 板块一: VR赋能介绍 ===== */
+  .vr-intro {
+    background: linear-gradient(135deg, #f1f8e9, #ffffff);
+    padding: 30px;
+    border-radius: 8px;
+    border: 1px solid #c8e6c9;
+  }
+  .vr-intro-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+  }
+  .vr-intro-text h4 {
+    color: #2e7d32;
+    font-size: 20px;
+    margin-bottom: 16px;
+  }
+  .vr-intro-text p {
+    font-size: 15px;
+    color: #555;
+    line-height: 1.9;
+    margin-bottom: 12px;
+  }
+  .vr-features {
+    list-style: none;
+  }
+  .vr-features li {
+    padding: 12px 0 12px 30px;
+    position: relative;
+    font-size: 15px;
+    color: #444;
+    border-bottom: 1px dashed #c8e6c9;
+  }
+  .vr-features li::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    color: #4caf50;
+    font-weight: bold;
+    font-size: 18px;
+  }
+  .vr-image-box {
+    height: 380px;
+    background: linear-gradient(rgba(46,125,50,0.3), rgba(46,125,50,0.5)),
+                url('https://images.unsplash.com/photo-1592478411213-6153e4ebc07d?w=1000&q=80') center/cover;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 24px;
+    font-weight: bold;
+    text-shadow: 0 2px 6px rgba(0,0,0,0.5);
+    letter-spacing: 3px;
+  }
+
+  /* ===== 板块二: 应用场景 ===== */
+  .vr-scenarios {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+  .scenario-card {
+    background: #fff;
+    border: 1px solid #e8f5e9;
+    border-radius: 8px;
+    overflow: hidden;
+    transition: all 0.3s;
+  }
+  .scenario-card:hover {
+    box-shadow: 0 6px 20px rgba(46,125,50,0.15);
+    transform: translateY(-4px);
+    border-color: #4caf50;
+  }
+  .scenario-img {
+    height: 180px;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+  }
+  .scenario-img::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(rgba(46,125,50,0.1), rgba(46,125,50,0.4));
+  }
+  .scenario-img .tag {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background: #2e7d32;
+    color: #fff;
+    padding: 4px 12px;
+    border-radius: 12px;
+    font-size: 12px;
+    z-index: 2;
+  }
+  .scenario-body {
+    padding: 20px;
+  }
+  .scenario-body h4 {
+    color: #2e7d32;
+    font-size: 18px;
+    margin-bottom: 10px;
+  }
+  .scenario-body p {
+    font-size: 14px;
+    color: #666;
+    line-height: 1.8;
+  }
+
+  /* ===== 中间地图区域 ===== */
+  .map-section {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 20px;
+  }
+  .map-container {
+    background: linear-gradient(135deg, #e8f5e9, #f1f8e9);
+    border: 2px solid #c8e6c9;
+    border-radius: 12px;
+    padding: 30px;
+    position: relative;
+  }
+  .map-header {
+    text-align: center;
+    margin-bottom: 24px;
+  }
+  .map-header h3 {
+    font-size: 26px;
+    color: #2e7d32;
+    font-weight: bold;
+    margin-bottom: 8px;
+  }
+  .map-header p {
+    color: #666;
+    font-size: 15px;
+  }
+  .map-wrapper {
+    height: 500px;
+    background: #fff;
+    border-radius: 8px;
+    border: 1px solid #e0e0e0;
+    position: relative;
+    overflow: hidden;
+    cursor: default;
+  }
+  /* 模拟地图背景 */
+  .map-bg {
+    width: 100%;
+    height: 100%;
+    background: url('map-bg.png') center/cover no-repeat;
+    position: relative;
+  }
+  /* 地图上的标记点 */
+  .map-marker {
+    position: absolute;
+    width: 40px;
+    height: 40px;
+    background: radial-gradient(circle, #ff6f00, #ff9800);
+    border-radius: 50%;
+    border: 3px solid #fff;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.3);
+    cursor: pointer;
+    transition: transform 0.3s;
+    z-index: 10;
+  }
+  .map-marker:hover {
+    transform: scale(1.3);
+  }
+  .map-marker::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 12px;
+    height: 12px;
+    background: #fff;
+    border-radius: 50%;
+  }
+  .marker-3 { top: 65%; left: 32%; }
+  .marker-4 { top: 28%; left: 35%; }
+  .marker-5 { top: 15%; left: 48%; }
+
+  /* 标记点弹窗 */
+  .map-modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.7);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+  }
+  .map-modal.active {
+    display: flex;
+  }
+  .modal-content {
+    background: #fff;
+    border-radius: 0;
+    width: 100%;
+    height: 100%;
+    max-width: 100%;
+    box-shadow: none;
+    overflow: hidden;
+    position: relative;
+  }
+  .modal-header {
+    background: linear-gradient(90deg, #2e7d32, #4caf50);
+    color: #fff;
+    padding: 16px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 10;
+  }
+  .modal-header h4 {
+    font-size: 18px;
+    font-weight: bold;
+  }
+  .modal-close {
+    background: rgba(255,255,255,0.2);
+    border: none;
+    color: #fff;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.3s;
+  }
+  .modal-close:hover {
+    background: rgba(255,255,255,0.35);
+  }
+  .modal-body {
+    padding: 0;
+  }
+  .modal-body iframe {
+    width: 100%;
+    height: calc(100vh - 64px);
+    border: none;
+  }
+
+  /* 标记点标签 */
+  .marker-label {
+    position: absolute;
+    top: -35px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0,0,0,0.8);
+    color: #fff;
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-size: 12px;
+    white-space: nowrap;
+    opacity: 0;
+    transition: opacity 0.3s;
+    pointer-events: none;
+  }
+  .map-marker:hover .marker-label {
+    opacity: 1;
+  }
+
+  /* 地图图例 */
+  .map-legend {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    color: #555;
+  }
+  .legend-dot {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+  }
+  .legend-dot.orange { background: #ff9800; }
+  .legend-dot.green { background: #4caf50; }
+  .legend-dot.blue { background: #2196f3; }
+
+  /* ===== 页脚 ===== */
+  .footer {
+    background: #1b5e20;
+    color: #c8e6c9;
+    padding: 24px 0;
+    margin-top: 40px;
+    text-align: center;
+    font-size: 13px;
+  }
+  .footer .footer-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+  .footer .copyright {
+    color: #81c784;
+    font-size: 12px;
+  }
+
+  /* 响应式 */
+  @media (max-width: 768px) {
+    .vr-intro-grid { grid-template-columns: 1fr; }
+    .vr-scenarios { grid-template-columns: 1fr; }
+    .map-wrapper { height: 350px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- 顶部导航 -->
+<div class="top-nav">
+  <div class="top-nav-inner">
+    <h2>🥽 VR沉浸式体验</h2>
+    <a href="数字赋能乡村振兴.html" class="back-btn">← 返回主页</a>
+  </div>
+</div>
+
+<!-- 板块一: VR赋能介绍 -->
+<div class="section-block">
+  <div class="section-header">
+    <h3>板块一 · VR赋能</h3>
+    <span class="en">VR EMPOWERMENT</span>
+  </div>
+  <div class="vr-intro">
+    <div class="vr-intro-grid">
+      <div class="vr-intro-text">
+        <h4>让村民"走进"未来的村庄</h4>
+        <p>沄屹设计运用先进的VR虚拟现实技术,为乡村振兴项目打造沉浸式数字体验平台。通过高精度三维建模与VR全景渲染,实现乡村规划方案的可视化预演与动态交互。</p>
+        <p>VR技术不仅提升了设计方案的可理解性,更成为村民参与乡村治理、体验文化传承的重要工具。</p>
+        <ul class="vr-features">
+          <li>规划方案沉浸式预览与实时调整</li>
+          <li>节庆人流与四季景观动态模拟</li>
+          <li>农房改造360°全景体验</li>
+          <li>乡村治理可视化决策辅助</li>
+          <li>远程互动课堂与职业技能实训</li>
+          <li>传统文化科普与非遗数字化展示</li>
+        </ul>
+      </div>
+      <div class="vr-image-box">VR · 数字乡村体验</div>
+    </div>
+  </div>
+</div>
+
+<!-- 中间地图区域 -->
+<div class="map-section">
+  <div class="map-container">
+    <div class="map-header">
+      <h3>🗺️ VR项目分布地图</h3>
+      <p>点击标记点查看各地VR体验项目详情</p>
+    </div>
+    <div class="map-wrapper">
+      <div class="map-bg">
+        <!-- 模拟地图标记 -->
+
+
+        <div class="map-marker marker-3" onclick="openVRModal('智能商超', 'https://www.720yun.com/vr/b6ejerwk5a6')">
+          <span class="marker-label">智能商超</span>
+        </div>
+        <div class="map-marker marker-4" onclick="openVRModal('居住区域', 'https://www.720yun.com/vr/f93jerwk5v7')">
+          <span class="marker-label">居住区域</span>
+        </div>
+        <div class="map-marker marker-5" onclick="openVRModal('文化中心广场', 'https://www.720yun.com/vr/7bfjerwk5v2')">
+          <span class="marker-label">文化中心广场</span>
+        </div>
+      </div>
+    </div>
+    <div class="map-legend">
+      <div class="legend-item">
+        <span class="legend-dot orange"></span>
+        <span>VR体验中心</span>
+      </div>
+      <div class="legend-item">
+        <span class="legend-dot green"></span>
+        <span>数字乡村项目</span>
+      </div>
+      <div class="legend-item">
+        <span class="legend-dot blue"></span>
+        <span>规划进行中</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 板块二: 应用场景 -->
+<div class="section-block">
+  <div class="section-header">
+    <h3>板块二 · 应用场景</h3>
+    <span class="en">APPLICATION SCENARIOS</span>
+  </div>
+  <div class="vr-scenarios">
+    <div class="scenario-card">
+      <div class="scenario-img" style="background-image: url('https://images.unsplash.com/photo-1593642702821-c8da6771f0c6?w=600&q=80');">
+        <span class="tag">规划预览</span>
+      </div>
+      <div class="scenario-body">
+        <h4>规划方案沉浸式预览</h4>
+        <p>通过VR设备,村民可"走进"未来的村庄,直观感受街道尺度、建筑比例与景观布局,实现方案实时调整与优化。</p>
+      </div>
+    </div>
+    <div class="scenario-card">
+      <div class="scenario-img" style="background-image: url('https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=600&q=80');">
+        <span class="tag">教育实训</span>
+      </div>
+      <div class="scenario-body">
+        <h4>远程互动课堂</h4>
+        <p>打造虚拟培训空间,支持农业技术培训、电商运营教学、手工技艺传承等远程互动课堂,缩小城乡教育差距。</p>
+      </div>
+    </div>
+    <div class="scenario-card">
+      <div class="scenario-img" style="background-image: url('https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?w=600&q=80');">
+        <span class="tag">文化传承</span>
+      </div>
+      <div class="scenario-body">
+        <h4>传统文化科普</h4>
+        <p>数字化还原非遗技艺、民俗活动、历史建筑,让年轻一代在虚拟空间中体验传统文化魅力,实现活态传承。</p>
+      </div>
+    </div>
+    <div class="scenario-card">
+      <div class="scenario-img" style="background-image: url('https://images.unsplash.com/photo-1509316975850-ff9c5deb0cd9?w=600&q=80');">
+        <span class="tag">生态模拟</span>
+      </div>
+      <div class="scenario-body">
+        <h4>生态低碳评估</h4>
+        <p>VR模拟不同方案的生态影响,量化碳足迹数据,为绿色建造决策提供可视化依据,助力双碳目标实现。</p>
+      </div>
+    </div>
+    <div class="scenario-card">
+      <div class="scenario-img" style="background-image: url('https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=600&q=80');">
+        <span class="tag">应急演练</span>
+      </div>
+      <div class="scenario-body">
+        <h4>应急演练模拟</h4>
+        <p>构建灾害场景VR模拟系统,开展防汛抗旱、消防安全、地质灾害等应急演练,提升村民防灾减灾能力。</p>
+      </div>
+    </div>
+    <div class="scenario-card">
+      <div class="scenario-img" style="background-image: url('https://images.unsplash.com/photo-1577962917302-cd874c4e31d2?w=600&q=80');">
+        <span class="tag">文旅融合</span>
+      </div>
+      <div class="scenario-body">
+        <h4>农文旅融合体验</h4>
+        <p>模拟节庆活动、农耕体验、民宿度假等场景,为农文旅项目招商与营销提供沉浸式展示平台。</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- VR弹窗 -->
+<div class="map-modal" id="vrModal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h4 id="modalTitle">VR全景体验</h4>
+      <button class="modal-close" onclick="closeVRModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <iframe id="vrIframe" src="" frameborder="no"></iframe>
+    </div>
+  </div>
+</div>
+
+<!-- 页脚 -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="copyright">
+      Copyright © 2024-2026 襄阳沄屹设计有限公司 版权所有<br>
+      VR沉浸式体验 · 数字赋能乡村振兴
+    </div>
+  </div>
+</footer>
+
+<script>
+  // 打开VR弹窗
+  function openVRModal(title, url) {
+    const modal = document.getElementById('vrModal');
+    const modalTitle = document.getElementById('modalTitle');
+    const vrIframe = document.getElementById('vrIframe');
+    
+    modalTitle.textContent = title || 'VR全景体验';
+    vrIframe.src = url || 'https://www.720yun.com/vr/f85jerhktf7';
+    modal.classList.add('active');
+    
+    // 禁止背景滚动
+    document.body.style.overflow = 'hidden';
+  }
+  
+  // 关闭VR弹窗
+  function closeVRModal() {
+    const modal = document.getElementById('vrModal');
+    const vrIframe = document.getElementById('vrIframe');
+    
+    modal.classList.remove('active');
+    vrIframe.src = ''; // 清空iframe停止加载
+    
+    // 恢复背景滚动
+    document.body.style.overflow = '';
+  }
+  
+  // 点击弹窗背景关闭
+  document.getElementById('vrModal').addEventListener('click', function(e) {
+    if (e.target === this) {
+      closeVRModal();
+    }
+  });
+  
+  // ESC键关闭弹窗
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') {
+      closeVRModal();
+    }
+  });
+</script>
+
+</body>
+</html>
